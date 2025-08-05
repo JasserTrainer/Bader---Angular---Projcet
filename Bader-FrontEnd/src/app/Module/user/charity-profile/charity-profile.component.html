@@ -1,0 +1,104 @@
+<app-navbar></app-navbar>
+<main>
+  <!--? Hero Start -->
+  <div class="slider-area2">
+     <div class="slider-height2 d-flex align-items-center">
+           <div class="container">
+              <div class="row">
+                 <div class="col-xl-12">
+                       <div class="hero-cap hero-cap2 pt-20 text-center">
+                          <h2>{{this.service.charity.name}} - Profile</h2>
+                       </div>
+                 </div>
+              </div>
+           </div>
+     </div>
+  </div>
+  <!-- Hero End -->
+  <!--? Blog Area Start -->
+  <section class="blog_area single-post-area section-padding">
+     <div class="container">
+        <div class="row">
+           <div class="col-lg-8 posts-list">
+              <div class="single-post">
+                 <div class="feature-img">
+                    <img class="img-fluid" width="490px" height="290" src="{{this.service.charity.profileImagePath}}" alt="">
+                 </div>
+                 <div class="blog_details">
+                    <h2 style="color: #2d2d2d;">{{this.service.charity.description}}
+                    </h2>
+                    <ul class="blog-info-link mt-3 mb-4">
+                     
+                     <li><a href="#"><i class="fa fa-calender"></i>{{this.service.charity.dateofEstablishment |date}}</a></li>
+                       <li><a href="#"><i class="fa fa-user"></i>1000</a></li>
+                       <li><a href="#"><i class="fa fa-comments"></i> {{this.service.charity.phone}}</a></li>
+                    </ul>
+                    <h3>About Our Services</h3>
+                    <div class="quote-wrapper" *ngFor="let object of this.service.charity.services">
+                       <div class="quotes" >
+                          {{object.type}}---{{object.Description}} 
+                          Provided For 
+                          {{object.targetUser}} and We Start Doing This Since {{object.startAt |date}}
+                       </div>
+                    </div>
+                   
+                 </div>
+              </div>
+             
+                          
+           </div>
+           <div class="col-lg-4">
+            <video width="400" controls height="250">
+               <source src="{{this.service.charity.previewVideoPath}}" type="video/mp4">
+               <source src="{{this.service.charity.previewVideoPath}}" type="video/ogg">
+               Your browser does not support HTML video.
+             </video>
+              <div class="blog_right_sidebar">
+                 
+                 <aside class="single_sidebar_widget post_category_widget" style="margin-top: 230px;">
+                    <h4 class="widget_title" style="color: #2d2d2d;">Address</h4>
+                    <ul class="list cat-list">
+                       <li *ngFor="let add of this.service.charity.addresses">
+                          <a href="#" class="d-flex">
+                             <p>{{add.city}}-{{add.street}}</p>
+                             <p>{{add.buildingNumber}}</p>
+                          </a>
+                       </li>
+                      
+                    </ul>
+                 </aside>
+                 
+                 
+            
+              </div>
+
+              <!-- Links-->
+              <div class="blog_right_sidebar" *ngIf="this.service.charity.links.length!=null">
+                 
+               <aside class="single_sidebar_widget post_category_widget" >
+                  <h4 class="widget_title" style="color: #2d2d2d;">Links</h4>
+                  <ul class="list cat-list">
+                     <li *ngFor="let add of this.service.charity.links">
+                        <a href="#" class="d-flex">
+                           <p>{{add.facebook}}</p>
+                           <p>{{add.twitter}}</p>
+                           <p>{{add.instgram}}</p>
+                           <p>{{add.whatsApp}}</p>
+                           
+                           
+                        </a>
+                     </li>
+                    
+                  </ul>
+               </aside>
+               
+               
+          
+            </div>
+           </div>
+        </div>
+     </div>
+  </section>
+  <!-- Blog Area End -->
+</main>
+<app-footer></app-footer>

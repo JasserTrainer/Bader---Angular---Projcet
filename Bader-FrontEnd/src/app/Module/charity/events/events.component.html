@@ -1,0 +1,130 @@
+<body>
+  <nav class="navbar navbar-light bg-light nav" id="nav">
+    <a class="navbar-brand heading" href="#">Bader Charity Dashboard</a>
+  </nav>
+  <div class="sidebar">
+      <div class="logo-details" (click)="btnclicked()">
+          <div class="Menuicons">
+            <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor" class="bi bi-menu-button-wide" viewBox="0 0 16 16">
+              <path d="M0 1.5A1.5 1.5 0 0 1 1.5 0h13A1.5 1.5 0 0 1 16 1.5v2A1.5 1.5 0 0 1 14.5 5h-13A1.5 1.5 0 0 1 0 3.5v-2zM1.5 1a.5.5 0 0 0-.5.5v2a.5.5 0 0 0 .5.5h13a.5.5 0 0 0 .5-.5v-2a.5.5 0 0 0-.5-.5h-13z"/>
+              <path d="M2 2.5a.5.5 0 0 1 .5-.5h3a.5.5 0 0 1 0 1h-3a.5.5 0 0 1-.5-.5zm10.823.323-.396-.396A.25.25 0 0 1 12.604 2h.792a.25.25 0 0 1 .177.427l-.396.396a.25.25 0 0 1-.354 0zM0 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V8zm1 3v2a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2H1zm14-1V8a1 1 0 0 0-1-1H2a1 1 0 0 0-1 1v2h14zM2 8.5a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9a.5.5 0 0 1-.5-.5zm0 4a.5.5 0 0 1 .5-.5h6a.5.5 0 0 1 0 1h-6a.5.5 0 0 1-.5-.5z"/>
+            </svg>
+          </div>
+          <div class="logo_name">Dashboard</div>
+
+      </div>
+      <ul class="nav-list">
+        <li>
+          <a href="/charityAdmin">
+            <i class='bx bx-info-square'></i>
+              <span class="links_name">Profile</span>
+          </a>
+          <span class="tooltip">Profile</span>
+      </li>
+      <li>
+          <a href="/charityAdmin/campungies" >
+              <i class='bx bx-user-circle' ></i>
+              <span class="links_name">Campaingus</span>
+          </a>
+          <span class="tooltip">Campaingus</span>
+      </li>
+      <li>
+        <a href="/charityAdmin/event">
+          <i class='bx bx-home-alt-2' ></i>
+            <span class="links_name">Events</span>
+        </a>
+        <span class="tooltip">Events</span>
+    </li>
+    
+
+
+          <li class="profile" (click)="MoveOut()">
+              <div class="profile-details">
+                  <div class="name_job" style="color:white">
+                      Logout
+                  </div>
+              </div>
+              <i class='bx bxs-log-out'></i>
+          </li>
+      </ul>
+  </div>
+  <section class="container-full" id="section">
+
+<section id="gallery">
+  <div class="row">
+    <button type="button" class="btn btn-success col-8">
+      <a style="padding: 10px; color: white;" (click)="OpenDialog()">Add New Event</a>
+     </button>
+    </div>
+  <div class="container-fluid">
+    <div class="row">
+    <div class="col-lg-4" *ngFor="let e of this.service.events">
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1477862096227-3a1bb3b08330?ixlib=rb-1.2.1&auto=format&fit=crop&w=700&q=60" alt="" class="card-img-top">
+      <div class="card-body">
+        <h5 class="card-title">Name : {{e.title}}</h5>
+        <p class="card-text">Seats : {{e.seats}}</p>
+        <button type="button" class="btn btn-success">
+          <a style="padding: 10px; color: white;" (click)="GetAnswers(e.initiativesId)">Get Answers</a>
+         </button>
+
+      </div>
+     </div>
+    </div>
+
+  </div>
+</div>
+</section>
+
+  </section>
+
+  <div bsModal #addEventModel="bs-modal" class="modal fade" tabindex="-1"
+     role="dialog" aria-labelledby="dialog-sizes-name1">
+  <div class="modal-dialog modal-lg"  style="margin-left: 290px; margin-top:90 px; position: absolute; top:2%; width: 100%;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4 id="dialog-sizes-name1" class="modal-title pull-left">Add Event Model</h4>
+
+      </div>
+      <div class="modal-body">
+
+        <div class="input-group-icon mt-10">
+          <label class="label" for="">Name</label>
+          <div class="icon"></div>
+          <input type="text" name="title" placeholder="title" [(ngModel)]="title" required class="form-control">
+        </div>
+        <div class="input-group-icon mt-10">
+          <label  class="label" for="">Description</label>
+          <div class="icon"></div>
+          <input type="text" name="description" placeholder="description"  [(ngModel)]="description" required class="form-control">
+        </div>
+        <div class="input-group-icon mt-10">
+          <label  class="label" for="">Start End</label>
+          <div class="icon"></div>
+          <input type="date" name="start" placeholder="start"  [(ngModel)]="start" required class="form-control">
+        </div>
+        <div class="input-group-icon mt-10">
+          <label  class="label" for="">End Date</label>
+          <div class="icon"></div>
+          <input type="date" name="end" placeholder="end"  [(ngModel)]="end" required class="form-control">
+        </div>
+        <div class="input-group-icon mt-10">
+          <label  class="label" for="">Duration</label>
+          <div class="icon"></div>
+          <input type="number" name="duration" placeholder="duration" [(ngModel)]="duration" required class="form-control">
+        </div>
+        <div class="input-group-icon mt-10">
+          <label   class="label" for="">Seats</label>
+          <div class="icon"></div>
+          <input type="number" name="seats" placeholder="seats"[(ngModel)]="seats" required class="form-control">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-sm btn-success" (click)="InsertNewEvent()">Save & Continue</button>
+        <button class="btn btn-sm btn-danger" (click)="HideDialog()">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+

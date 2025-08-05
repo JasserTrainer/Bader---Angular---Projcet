@@ -1,0 +1,38 @@
+<app-navbar></app-navbar>
+  <div class="row">
+    <div class="col-md-12">
+      <form action="index.html" method="post">
+        <h1> Sign Up </h1>
+
+        <fieldset>
+
+          <legend><span class="number">1</span> Insert Charity Basic Info</legend>
+
+          <label for="name">Name:</label>
+          <input type="text"  [(ngModel)]="this.charity.name" name="name">
+
+          <label for="email">Email:</label>
+          <input type="email"  [(ngModel)]="this.charity.email"  name="email">
+
+          <label >Password:</label>
+          <input type="password"  [(ngModel)]="this.charity.password"      name="password">
+
+          <label >Phone:</label>
+          <input type="text"    [(ngModel)]="this.charity.Phone"    name="phone">
+          
+          <label >Profile Image:</label>
+          <input class="form-control" (change)="onFileChange($event)" title="Select Profile Image" type="file" id="fileUpload" accept="*/images">
+          <br>
+          <br>
+          <label >Preview Video:</label>
+          <input class="form-control" (change)="onFileVidoChange($event)" type="file" id="fileUpload" accept="video/mp4,video/x-m4v,video/*">
+
+        </fieldset>
+     
+        <button type="submit" (click)="Register()">Sign Up</button>
+
+       </form>
+        </div>
+      </div>
+
+<app-footer></app-footer>
